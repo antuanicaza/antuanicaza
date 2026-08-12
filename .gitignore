@@ -1,149 +1,84 @@
-# ============================================================================
-# .gitignore — Colvek repositories
-# https://github.com/github/gitignore
-# ============================================================================
-
-# ----------------------------------------------------------------------------
-# OS generated files
-# ----------------------------------------------------------------------------
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-Desktop.ini
-
-# ----------------------------------------------------------------------------
-# IDE / Editor
-# ----------------------------------------------------------------------------
-.vscode/
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/*.code-snippets
-.idea/
-*.swp
-*.swo
-*~
-.netrwhist
-*.sublime-workspace
-*.sublime-project
-.history/
-.fleet/
-
-# ----------------------------------------------------------------------------
-# Node / npm
-# ----------------------------------------------------------------------------
+```
+# Dependencies
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-.npm
-.yarn-integrity
-.pnpm-store/
 
-# ----------------------------------------------------------------------------
-# Build outputs
-# ----------------------------------------------------------------------------
+# Build artifacts
 dist/
-dist-ssr/
 build/
-out/
-*.local
-.cache/
-.parcel-cache/
-.vite/
-.turbo/
-.eslintcache
-.stylelintcache
+target/
 
-# ----------------------------------------------------------------------------
-# Testing
-# ----------------------------------------------------------------------------
-coverage/
-.nyc_output/
-*.lcov
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py~
+*.py.class
+*.py.obj
+*.py.out
+*.py.dll
+*.py.so
+*.py.a
+*.py.o
 
-# ----------------------------------------------------------------------------
-# Environment variables
-# ----------------------------------------------------------------------------
+# Virtual environments
+venv/
+.venv/
+env/
 .env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.*.local
+.env.
 
-# ----------------------------------------------------------------------------
 # Logs
-# ----------------------------------------------------------------------------
-logs/
 *.log
 
-# ----------------------------------------------------------------------------
-# Framework-specific
-# ----------------------------------------------------------------------------
-# Next.js
-.next/
-# Nuxt.js
-.nuxt/
-# Astro
-.astro/
-# SvelteKit
-.svelte-kit/
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
 
-# ----------------------------------------------------------------------------
-# Python (for any Python utilities)
-# ----------------------------------------------------------------------------
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-.pytest_cache/
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# MyPy cache
 .mypy_cache/
-.ruff_cache/
-*.egg-info/
+.pytest_cache/
 
-# ----------------------------------------------------------------------------
-# Rust (for any Rust utilities)
-# ----------------------------------------------------------------------------
-target/
-Cargo.lock
-
-# ----------------------------------------------------------------------------
-# Database
-# ----------------------------------------------------------------------------
-*.sqlite
-*.sqlite3
-*.db
-
-# ----------------------------------------------------------------------------
-# Secrets / credentials (NEVER commit these)
-# ----------------------------------------------------------------------------
-*.pem
-*.key
-*.cert
-*.p12
-*.pfx
-secrets/
-.aws/
-.gnupg/
-
-# ----------------------------------------------------------------------------
-# Misc
-# ----------------------------------------------------------------------------
-.docusaurus/
-.tmp/
-tmp/
-temp/
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+```

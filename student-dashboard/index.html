@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard Pro - Tu Centro de Control Académico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudentPro</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="schedule">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Horario</span>
+                </a>
+                <a href="#" class="nav-item" data-section="grades">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Calificaciones</span>
+                </a>
+                <a href="#" class="nav-item" data-section="assignments">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tareas</span>
+                </a>
+                <a href="#" class="nav-item" data-section="resources">
+                    <i class="fas fa-book"></i>
+                    <span>Recursos</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Análisis</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=student" alt="User Avatar">
+                    </div>
+                    <div class="user-details">
+                        <h4>Alex Rodríguez</h4>
+                        <p>Ingeniería de Software</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar tareas, materias, recursos...">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-btn" title="Añadir Tarea">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-card">
+                        <div class="welcome-content">
+                            <h1>¡Buenos días, Alex! 👋</h1>
+                            <p>Tienes 3 tareas pendientes para hoy. ¡Tú puedes!</p>
+                            <div class="quick-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">8.7</span>
+                                    <span class="stat-label">Promedio General</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">12</span>
+                                    <span class="stat-label">Materias</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">94%</span>
+                                    <span class="stat-label">Asistencia</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="welcome-illustration">
+                            <div class="motivation-badge">
+                                <i class="fas fa-trophy"></i>
+                                <span>¡Sigue así!</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Main Grid -->
+                <div class="dashboard-grid">
+                    <!-- Today's Schedule -->
+                    <div class="card schedule-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-clock"></i> Horario de Hoy</h3>
+                            <button class="view-all">Ver todo</button>
+                        </div>
+                        <div class="schedule-list" id="scheduleList">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <!-- Pending Assignments -->
+                    <div class="card assignments-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-clipboard-list"></i> Tareas Pendientes</h3>
+                            <button class="view-all">Ver todas</button>
+                        </div>
+                        <div class="assignments-list" id="assignmentsList">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <!-- Grade Overview -->
+                    <div class="card grades-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-award"></i> Rendimiento por Materia</h3>
+                        </div>
+                        <div class="grade-charts">
+                            <canvas id="gradeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracker -->
+                    <div class="card progress-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bullseye"></i> Progreso del Semestre</h3>
+                        </div>
+                        <div class="progress-tracker">
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span>Semana Actual</span>
+                                    <span>12/16</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span>Tareas Completadas</span>
+                                    <span>45/60</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-info">
+                                    <span>Exámenes Presentados</span>
+                                    <span>18/24</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Study Time Analytics -->
+                    <div class="card study-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-brain"></i> Tiempo de Estudio</h3>
+                        </div>
+                        <div class="study-stats">
+                            <div class="study-chart">
+                                <canvas id="studyChart"></canvas>
+                            </div>
+                            <div class="study-summary">
+                                <div class="summary-item">
+                                    <span class="label">Esta Semana</span>
+                                    <span class="value">24.5 hrs</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Promedio Diario</span>
+                                    <span class="value">3.5 hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="card events-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calendar-check"></i> Próximos Eventos</h3>
+                        </div>
+                        <div class="events-list" id="eventsList">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Notes Section -->
+                <section class="notes-section">
+                    <div class="notes-header">
+                        <h3><i class="fas fa-sticky-note"></i> Notas Rápidas</h3>
+                        <button class="add-note-btn" id="addNoteBtn">
+                            <i class="fas fa-plus"></i> Nueva Nota
+                        </button>
+                    </div>
+                    <div class="notes-grid" id="notesGrid">
+                        <!-- Dynamic notes -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Assignment Modal -->
+    <div class="modal" id="assignmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva Tarea</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="assignmentForm">
+                <div class="form-group">
+                    <label for="assignmentTitle">Título</label>
+                    <input type="text" id="assignmentTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentSubject">Materia</label>
+                    <select id="assignmentSubject" required>
+                        <option value="">Seleccionar materia</option>
+                        <option value="matematicas">Matemáticas</option>
+                        <option value="programacion">Programación</option>
+                        <option value="fisica">Física</option>
+                        <option value="ingles">Inglés</option>
+                        <option value="historia">Historia</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentDueDate">Fecha de Entrega</label>
+                    <input type="date" id="assignmentDueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentPriority">Prioridad</label>
+                    <select id="assignmentPriority">
+                        <option value="low">Baja</option>
+                        <option value="medium" selected>Media</option>
+                        <option value="high">Alta</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn-submit">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
